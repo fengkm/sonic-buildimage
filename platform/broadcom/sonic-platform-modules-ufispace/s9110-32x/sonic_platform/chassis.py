@@ -9,6 +9,7 @@
 try:
     import time
     from sonic_platform_pddf_base.pddf_chassis import PddfChassis
+    from sonic_platform_base.sonic_thermal_control.thermal_manager_base import ThermalManagerBase
     # from sonic_py_common import device_info
 except ImportError as e:
     raise ImportError(str(e) + "- required module not found")
@@ -191,3 +192,41 @@ class Chassis(PddfChassis):
         """
 
         return self.get_serial()
+
+    def get_position_in_parent(self):
+        """
+        Retrieves 1-based relative physical position in parent device. If the agent cannot determine the parent-relative position
+        for some reason, or if the associated value of entPhysicalContainedIn is '0', then the value '-1' is returned
+        Returns:
+            integer: The 1-based relative physical position in parent device or -1 if cannot determine the position
+        """
+        return -1
+
+    def is_replaceable(self):
+        """
+        Indicate whether this device is replaceable.
+        Returns:
+            bool: True if it is replaceable.
+        """
+        return False
+
+    def get_system_eeprom_info(self):
+        """
+        Retrieves the full content of system EEPROM information for the chassis
+        """
+        eeprom_dict = super().get_system_eeprom_info()
+        if eeprom_dict and '0xFD' in eeprom_dict:
+            is_valid, results = self._eeprom.get_tlv_field(
+                self._eeprom.eeprom_data, self._eeprom._TLV_CODE_VENDOR_EXT
+            )
+            if is_valid:
+                eeprom_dict['0xFD'] = " ".join("0x{:02X}".format(b) for b in results[2])
+        return eeprom_dict
+
+    def get_thermal_manager(self):
+        """
+        Retrieves thermal manager class on this chassis
+        :return: A class derived from ThermalManagerBase representing the
+        specified thermal manager. ThermalManagerBase is returned as default
+        """
+        return ThermalManagerBase

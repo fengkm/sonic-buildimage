@@ -13,7 +13,7 @@
            }
         },
 
-        "plug_status":
+        "status":
         {
             "inserted": "1",
             "removed": "0"
@@ -49,7 +49,7 @@
         {
             "bmc":
             {
-                "valmap": {"0": "UNKNOWN", "1":"INTAKE", "2":"EXHAUST"}
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
             }
         },
 
@@ -76,7 +76,7 @@
         {
             "bmc":
             {
-                "valmap": {"0": "UNKNOWN", "1":"INTAKE", "2":"EXHAUST"}
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
             }
         },
 

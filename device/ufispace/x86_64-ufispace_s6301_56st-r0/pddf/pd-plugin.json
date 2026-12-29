@@ -14,6 +14,13 @@
         {
             "inserted": "1",
             "removed": "0"
+        },
+        "xcvr_reset":
+        {
+           "i2c":
+           {
+                "valmap": {"0":true, "1":false}
+           }
         }
     },
     "PSU":
@@ -40,10 +47,10 @@
         
         "psu_support_list":
         [
-            {"Manufacturer": "ASPOWER","Name": "U1A-K10150-DRB-13", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Dir": "EXHAUST", "Type": "AC" },
-            {"Manufacturer": "ASPOWER","Name": "U1A-K0150-B-13", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Dir": "INTAKE", "Type": "AC"},
-            {"Manufacturer": "ASPOWER","Name": "U1D-K0150-A-13", "MaxSpd": "PSU_DC_FAN_MAX_SPEED", "Dir": "EXHAUST", "Type": "DC"},
-            {"Manufacturer": "ASPOWER","Name": "U1D-K0150-B-13", "MaxSpd": "PSU_DC_FAN_MAX_SPEED", "Dir": "INTAKE", "Type": "DC"}
+            {"Manufacturer": "ASPOWER","Name": "U1A-K10150-DRB-13", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Dir": "exhaust", "Type": "AC" },
+            {"Manufacturer": "ASPOWER","Name": "U1A-K0150-B-13", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Dir": "intake", "Type": "AC"},
+            {"Manufacturer": "ASPOWER","Name": "U1D-K0150-A-13", "MaxSpd": "PSU_DC_FAN_MAX_SPEED", "Dir": "exhaust", "Type": "DC"},
+            {"Manufacturer": "ASPOWER","Name": "U1D-K0150-B-13", "MaxSpd": "PSU_DC_FAN_MAX_SPEED", "Dir": "intake", "Type": "DC"}
         ],
         "valmap": {"PSU_FAN_MAX_SPEED": "13000", "PSU_AC_FAN_MAX_SPEED": "13000", "PSU_DC_FAN_MAX_SPEED":"13000", "DEFAULT_TYPE": "AC"}
     },
@@ -54,7 +61,7 @@
         {
             "i2c":
             {
-                "valmap": {"0":"INTAKE", "1":"EXHAUST"}
+                "valmap": {"0":"intake", "1":"exhaust"}
             }
         },
 

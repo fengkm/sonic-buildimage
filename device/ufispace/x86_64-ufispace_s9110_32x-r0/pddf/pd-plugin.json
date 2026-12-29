@@ -40,7 +40,7 @@
         {
             "bmc":
             {
-                "valmap": {"0": "UNKNOWN", "1":"INTAKE", "2":"EXHAUST"}
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
             }
         },
         "psu_support_list":
@@ -59,7 +59,7 @@
         {
             "bmc":
             {
-                "valmap": {"0": "UNKNOWN", "1":"INTAKE", "2":"EXHAUST"}
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
             }
         },
 

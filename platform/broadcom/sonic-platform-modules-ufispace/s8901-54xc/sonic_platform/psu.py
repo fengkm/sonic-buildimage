@@ -62,6 +62,24 @@ class Psu(PddfPsu):
                 if dev['Manufacturer'] == mfr and dev['Name'] == model:
                     ptype = dev['Type']
                     break
-
-
         return ptype
+
+    def get_revision(self):
+        """
+        Retrieves the hardware revision of the device
+
+        Returns:
+            string: Revision value of device
+        """
+        device = "PSU{}".format(self.psu_index)
+        output = self.pddf_obj.get_attr_name_output(device, "psu_revision")
+        if not output:
+            return None
+
+        revision = output['status']
+
+        # strip_non_ascii
+        stripped = (c for c in revision if 0 < ord(c) < 127)
+        revision = ''.join(stripped)
+
+        return revision.rstrip('\n')

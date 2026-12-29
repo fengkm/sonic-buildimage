@@ -1,0 +1,102 @@
+{
+
+    "XCVR":
+    {
+        "xcvr_present":
+        {
+            "i2c":
+            {
+                "valmap-SFP": {"1":true, "0":false },
+                "valmap-SFP28": {"1":true, "0":false },
+                "valmap-QSFP28": {"1":true, "0":false },
+                "valmap-QSFP-DD": {"1":true, "0":false}
+            }
+        },
+        "status":
+        {
+            "inserted": "1",
+            "removed": "0"
+        },
+        "xcvr_reset":
+        {
+            "i2c":
+            {
+                "valmap": {"0":true, "1":false}
+            }
+        }
+    },
+    "PSU":
+    {
+        "psu_present":
+        {
+            "i2c":
+            {
+                "valmap": { "1":true, "0":false }
+            },
+            "bmc":
+            {
+                "valmap": { "0x0280|":true, "0x0180|":false }
+            }
+        },
+
+        "psu_power_good":
+        {
+            "i2c":
+            {
+                "valmap": { "1": true, "0":false }
+            },
+            "bmc":
+            {
+                "valmap": { "0x0280|":true, "0x0180|":false }
+            }
+        },
+
+        "psu_fan_dir":
+        {
+            "bmc":
+            {
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
+            }
+        },
+
+        "psu_support_list":
+        [
+            {"Manufacturer": "FSPGROUP", "Name": "YNEM1000AM",   "MaxSpd": "PSU_FAN_MAX_SPEED_AC", "Type": "AC", "Dir": "intake"},
+            {"Manufacturer": "FSPGROUP", "Name": "YNEM1000DM",   "MaxSpd": "PSU_FAN_MAX_SPEED_DC", "Type": "DC", "Dir": "intake"}
+        ],
+
+        "valmap": {
+            "PSU_FAN_MAX_SPEED":"20000",
+            "PSU_FAN_MAX_SPEED_AC":"20000",
+            "PSU_FAN_MAX_SPEED_DC":"18000",
+            "DEFAULT_TYPE": "AC"
+        }
+    },
+    "FAN":
+    {
+        "direction":
+        {
+            "bmc":
+            {
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
+            }
+        },
+
+        "present":
+        {
+            "i2c":
+            {
+                "valmap": {"1":true, "0":false}
+            },
+            "bmc":
+            {
+                "valmap": { "0x0280|":true, "0x0180|":false, "Device Present":true, "Device Absent":false}
+            }
+        },
+        "FAN_MAX_SPEED":"25000"
+    },
+    "REBOOT_CAUSE":
+    {
+        "reboot_cause_file": "/host/reboot-cause/reboot-cause.txt"
+    }
+}

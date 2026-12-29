@@ -15,6 +15,13 @@
         {
             "inserted": "1",
             "removed": "0"
+        },
+        "xcvr_reset":
+        {
+           "i2c":
+           {
+                "valmap": {"0":true, "1":false}
+           }
         }
     },
     "PSU":
@@ -39,7 +46,7 @@
         {
             "i2c":
             {
-                "valmap": { "F2B":"EXHAUST", "B2F":"INTAKE" }
+                "valmap": { "F2B":"exhaust", "B2F":"intake" }
             }
         },
         "DEFAULT_TYPE": "AC",
@@ -52,7 +59,7 @@
         {
             "bmc":
             {
-                "valmap": {"0": "UNKNOW", "1":"INTAKE", "2":"EXHAUST"}
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
             }
         },
 

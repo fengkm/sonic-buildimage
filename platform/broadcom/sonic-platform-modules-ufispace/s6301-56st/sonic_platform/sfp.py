@@ -36,5 +36,32 @@ class Sfp(PddfSfp):
     def set_lpmode(self, lpmode):
         return False
 
+    def get_reset_status(self):
+        """
+        Retrieves the reset status of SFP
+        Returns:
+            A Boolean, True if reset enabled, False if disabled
+        """
+        reset_status = super().get_reset_status()
+        return reset_status if reset_status else False
+
     def reset(self):
-        return False
+        """
+        Reset SFP and return all user module settings to their default state.
+
+        Returns:
+            A boolean, True if successful, False if not
+        """
+        device = 'PORT{}'.format(self.port_index)
+        if self.pddf_obj.get_path(device, 'xcvr_reset') is None:
+            return True
+
+        return super().reset()
+
+    def get_name(self):
+        """
+        Retrieves the name of the device
+            Returns:
+            string: The name of the device
+        """
+        return 'PORT{}'.format(self.index)

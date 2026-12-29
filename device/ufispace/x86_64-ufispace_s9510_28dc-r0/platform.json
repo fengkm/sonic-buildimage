@@ -1,0 +1,611 @@
+{
+    "chassis": {
+        "name": "x86_64-ufispace_s9510_28dc-r0",
+        "components": [
+            {
+                "name": "CPLD1"
+            },
+            {
+                "name": "BIOS"
+            },
+            {
+                "name": "BMC"
+            },
+            {
+                "name": "PCIe"
+            },
+            {
+                "name": "PCIe Loader"
+            },
+            {
+                "name": "MU"
+            }
+        ],
+        "fans": [
+            {
+                "name": "Fantray1_1",
+                "status_led": {
+                    "controllable": false
+                },
+                "speed": {
+                    "controllable": false
+                }
+            },
+            {
+                "name": "Fantray2_1",
+                "status_led": {
+                    "controllable": false
+                },
+                "speed": {
+                    "controllable": false
+                }
+            },
+            {
+                "name": "Fantray3_1",
+                "status_led": {
+                    "controllable": false
+                },
+                "speed": {
+                    "controllable": false
+                }
+            },
+            {
+                "name": "Fantray4_1",
+                "status_led": {
+                    "controllable": false
+                },
+                "speed": {
+                    "controllable": false
+                }
+            },
+            {
+                "name": "Fantray5_1",
+                "status_led": {
+                    "controllable": false
+                },
+                "speed": {
+                    "controllable": false
+                }
+            }
+        ],
+        "fan_drawers":[
+            {
+                "name": "Fantray1",
+                "status_led": {
+                    "controllable": false
+                },
+                "max_consumed_power": false,
+                "num_fans" : 1,
+                "fans": [
+                    {
+                        "name": "Fantray1_1",
+                        "speed": {
+                            "controllable": false
+                        },
+                        "status_led": {
+                            "controllable": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Fantray2",
+                "status_led": {
+                    "controllable": false
+                },
+                "max_consumed_power": false,
+                "num_fans" : 1,
+                "fans": [
+                    {
+                        "name": "Fantray2_1",
+                        "speed": {
+                            "controllable": false
+                        },
+                        "status_led": {
+                            "controllable": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Fantray3",
+                "status_led": {
+                    "controllable": false
+                },
+                "max_consumed_power": false,
+                "num_fans" : 1,
+                "fans": [
+                    {
+                        "name": "Fantray3_1",
+                        "speed": {
+                            "controllable": false
+                        },
+                        "status_led": {
+                            "controllable": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Fantray4",
+                "status_led": {
+                    "controllable": false
+                },
+                "max_consumed_power": false,
+                "num_fans" : 1,
+                "fans": [
+                    {
+                        "name": "Fantray4_1",
+                        "speed": {
+                            "controllable": false
+                        },
+                        "status_led": {
+                            "controllable": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "Fantray5",
+                "status_led": {
+                    "controllable": false
+                },
+                "max_consumed_power": false,
+                "num_fans" : 1,
+                "fans": [
+                    {
+                        "name": "Fantray5_1",
+                        "speed": {
+                            "controllable": false
+                        },
+                        "status_led": {
+                            "controllable": false
+                        }
+                    }
+                ]
+            }
+        ],
+        "psus": [
+            {
+                "name": "PSU1",
+                "status_led": {
+                    "controllable": false
+                },
+                "fans": [
+                    {
+                        "name": "PSU1_FAN1",
+                        "speed": {
+                            "controllable": false
+                        },
+                        "status_led": {
+                            "available": false
+                        }
+                    }
+                ],
+                "thermals": [
+                    {
+                        "name": "PSU1_TEMP1"
+                    }
+                ]
+            },
+            {
+                "name": "PSU2",
+                "status_led": {
+                    "controllable": false
+                },
+                "fans": [
+                    {
+                        "name": "PSU2_FAN1",
+                        "speed": {
+                            "controllable": false
+                        },
+                        "status_led": {
+                            "available": false
+                        }
+                    }
+                ],
+                "thermals": [
+                    {
+                        "name": "PSU2_TEMP1"
+                    }
+                ]
+            }
+        ],
+        "thermals": [
+            {
+                "name": "TEMP_MAC",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "TEMP_DDR4",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "TEMP_BMC",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "TEMP_FANCARD1",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "TEMP_FANCARD2",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "HWM_TEMP_GDDR",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "HWM_TEMP_MAC",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "HWM_TEMP_AMB",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "HWM_TEMP_NTMCARD",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "TEMP_PSU0_TEMP1",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-crit-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            },
+            {
+                "name": "TEMP_PSU1_TEMP1",
+                "controllable": false,
+                "minimum-recorded": false,
+                "maximum-recorded": false,
+                "high-crit-threshold": false,
+                "low-threshold": false,
+                "low-crit-threshold": false
+            }
+        ],
+        "sfps": [
+            {
+                "name": "PORT0"
+            },
+            {
+                "name": "PORT1"
+            },
+            {
+                "name": "PORT2"
+            },
+            {
+                "name": "PORT3"
+            },
+            {
+                "name": "PORT4"
+            },
+            {
+                "name": "PORT5"
+            },
+            {
+                "name": "PORT6"
+            },
+            {
+                "name": "PORT7"
+            },
+            {
+                "name": "PORT8"
+            },
+            {
+                "name": "PORT9"
+            },
+            {
+                "name": "PORT10"
+            },
+            {
+                "name": "PORT11"
+            },
+            {
+                "name": "PORT12"
+            },
+            {
+                "name": "PORT13"
+            },
+            {
+                "name": "PORT14"
+            },
+            {
+                "name": "PORT15"
+            },
+            {
+                "name": "PORT16"
+            },
+            {
+                "name": "PORT17"
+            },
+            {
+                "name": "PORT18"
+            },
+            {
+                "name": "PORT19"
+            },
+            {
+                "name": "PORT20"
+            },
+            {
+                "name": "PORT21"
+            },
+            {
+                "name": "PORT22"
+            },
+            {
+                "name": "PORT23"
+            },
+            {
+                "name": "PORT24"
+            },
+            {
+                "name": "PORT25"
+            },
+            {
+                "name": "PORT26"
+            },
+            {
+                "name": "PORT27"
+            }
+        ]
+    },
+    "interfaces": {
+        "Ethernet0": {
+            "index": "0,0,0,0,0,0,0,0",
+            "lanes": "0,1,2,3,4,5,6,7",
+            "breakout_modes": {
+                "1x400G": ["Eth0(Port0)"],
+                "2x200G": ["Eth0/1(Port0)", "Eth0/2(Port0)"],
+                "4x100G": ["Eth0/1(Port0)", "Eth0/2(Port0)", "Eth0/3(Port0)", "Eth0/4(Port0)"],
+                "8x50G": ["Eth0/1(Port0)", "Eth0/2(Port0)", "Eth0/3(Port0)", "Eth0/4(Port0)", "Eth0/5(Port0)", "Eth0/6(Port0)", "Eth0/7(Port0)", "Eth0/8(Port0)"]
+            }
+        },
+        "Ethernet8": {
+            "index": "1,1,1,1,1,1,1,1",
+            "lanes": "8,9,10,11,12,13,14,15",
+            "breakout_modes": {
+                "1x400G": ["Eth1(Port1)"],
+                "2x200G": ["Eth1/1(Port1)", "Eth1/2(Port1)"],
+                "4x100G": ["Eth1/1(Port1)", "Eth1/2(Port1)", "Eth1/3(Port1)", "Eth1/4(Port1)"],
+                "8x50G": ["Eth1/1(Port1)", "Eth1/2(Port1)", "Eth1/3(Port1)", "Eth1/4(Port1)", "Eth1/5(Port1)", "Eth1/6(Port1)", "Eth1/7(Port1)", "Eth1/8(Port1)"]
+            }
+       },
+       "Ethernet16": {
+            "index": "2,2,2,2",
+            "lanes": "20,21,22,23",
+            "breakout_modes": {
+                "1x100G": ["Eth2(Port2)"],
+                "2x50G": ["Eth2/1(Port2)", "Eth2/2(Port2)"],    
+                "4x25G": ["Eth2/1(Port2)", "Eth2/2(Port2)", "Eth2/3(Port2)", "Eth2/4(Port2)"]
+            }
+        },
+        "Ethernet20": {
+            "index": "3,3,3,3",
+            "lanes": "24,25,26,27",
+            "breakout_modes": {
+                "1x100G": ["Eth3(Port3)"],
+                "2x50G": ["Eth3/1(Port3)", "Eth3/2(Port3)"],   
+                "4x25G": ["Eth3/1(Port3)", "Eth3/2(Port3)", "Eth3/3(Port3)", "Eth3/4(Port3)"]
+            }
+        },
+        "Ethernet24": {
+            "index": "4",
+            "lanes": "28",
+            "breakout_modes": {
+                "1x25G" : [ "Eth4(Port4)" ]
+            }
+        },
+        "Ethernet25": {
+            "index": "5",
+            "lanes": "29",
+            "breakout_modes": {
+                "1x25G" : [ "Eth5(Port5)" ]
+            }
+        },
+        "Ethernet26": {
+            "index": "6",
+            "lanes": "30",
+            "breakout_modes": {
+                "1x25G" : [ "Eth6(Port6)" ]
+            }
+        },
+        "Ethernet27": {
+            "index": "7",
+            "lanes": "31",
+            "breakout_modes": {
+                "1x25G" : [ "Eth7(Port7)" ]
+            }
+        },
+        "Ethernet28": {
+            "index": "8",
+            "lanes": "32",
+            "breakout_modes": {
+                "1x25G" : [ "Eth8(Port8)" ]
+            }
+        },
+        "Ethernet29": {
+            "index": "9",
+            "lanes": "33",
+            "breakout_modes": {
+                "1x25G" : [ "Eth9(Port9)" ]
+            }
+        },
+        "Ethernet30": {
+            "index": "10",
+            "lanes": "34",
+            "breakout_modes": {
+                "1x25G" : [ "Eth10(Port10)" ]
+            }
+        },
+        "Ethernet31": {
+            "index": "11",
+            "lanes": "35",
+            "breakout_modes": {
+                "1x25G" : [ "Eth11(Port11)" ]
+            }
+        },
+        "Ethernet32": {
+            "index": "12",
+            "lanes": "36",
+            "breakout_modes": {
+                "1x25G" : [ "Eth12(Port12)" ]
+            }
+        },
+        "Ethernet33": {
+            "index": "13",
+            "lanes": "37",
+            "breakout_modes": {
+                "1x25G" : [ "Eth13(Port13)" ]
+            }
+        },
+        "Ethernet34": {
+            "index": "14",
+            "lanes": "38",
+            "breakout_modes": {
+                "1x25G" : [ "Eth14(Port14)" ]
+            }
+        },
+        "Ethernet35": {
+            "index": "15",
+            "lanes": "39",
+            "breakout_modes": {
+                "1x25G" : [ "Eth15(Port15)" ]
+            }
+        },
+        "Ethernet36": {
+            "index": "16",
+            "lanes": "40",
+            "breakout_modes": {
+                "1x25G" : [ "Eth16(Port16)" ]
+            }
+        },
+        "Ethernet37": {
+            "index": "17",
+            "lanes": "41",
+            "breakout_modes": {
+                "1x25G" : [ "Eth17(Port17)" ]
+            }
+        },
+        "Ethernet38": {
+            "index": "18",
+            "lanes": "42",
+            "breakout_modes": {
+                "1x25G" : [ "Eth18(Port18)" ]
+            }
+        },
+        "Ethernet39": {
+            "index": "19",
+            "lanes": "43",
+            "breakout_modes": {
+                "1x25G" : [ "Eth19(Port19)" ]
+            }
+        },
+        "Ethernet40": {
+            "index": "20",
+            "lanes": "44",
+            "breakout_modes": {
+                "1x25G" : [ "Eth20(Port20)" ]
+            }
+        },
+        "Ethernet41": {
+            "index": "21",
+            "lanes": "45",
+            "breakout_modes": {
+                "1x25G" : [ "Eth21(Port21)" ]
+            }
+        },
+        "Ethernet42": {
+            "index": "22",
+            "lanes": "46",
+            "breakout_modes": {
+                "1x25G" : [ "Eth22(Port22)" ]
+            }
+        },
+        "Ethernet43": {
+            "index": "23",
+            "lanes": "47",
+            "breakout_modes": {
+                "1x25G" : [ "Eth23(Port23)" ]
+            }
+        },
+        "Ethernet44": {
+            "index": "24",
+            "lanes": "48",
+            "breakout_modes": {
+                "1x25G" : [ "Eth24(Port24)" ]
+            }
+        },
+        "Ethernet45": {
+            "index": "25",
+            "lanes": "49",
+            "breakout_modes": {
+                "1x25G" : [ "Eth25(Port25)" ]
+            }
+        },
+        "Ethernet46": {
+            "index": "26",
+            "lanes": "50",
+            "breakout_modes": {
+                "1x25G" : [ "Eth26(Port26)" ]
+            }
+        },
+        "Ethernet47": {
+            "index": "27",
+            "lanes": "51",
+            "breakout_modes": {
+                "1x25G" : [ "Eth27(Port27)" ]
+            }
+        }
+    }
+}
+

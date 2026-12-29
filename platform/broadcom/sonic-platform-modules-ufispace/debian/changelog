@@ -1,24 +1,60 @@
 sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
-  * Add support for S9311-64D
+  * Add support for S9620-40DG
 
- -- Ufispace <leo.yt.lin@ufispace.com>  Mon, 22 Sep 2025 15:10:07 +0800
+-- Ufispace <zack.yen@ufispace.com>  Thu, 9 Jul 2026 16:23:00 +0800
 
 sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
-  * Add support for S9321-64EO
+  * Add support for S9520-28XC
 
- -- Ufispace <nonodark.huang@ufispace.com>  Fri, 14 Feb 2025 16:02:23 +0800
+-- Ufispace <nonodark.huang@ufispace.com>  Wed, 8 Apr 2026 09:20:23 +0800
+
+sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
+  * Add support for S9321-64EO3
+
+-- Ufispace <nonodark.huang@ufispace.com>  Thu, 12 Jun 2025 12:36:23 +0800
+
+sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
+  * Add support for S9311-64D
+
+ -- Ufispace <leo.yt.lin@ufispace.com>  Thu, 28 Nov 2024 16:30:00 +0800
+
+sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
+  * Add support for S9620-32E
+
+ -- Ufispace <alex.hsia@ufispace.com>  Mon, 16 Dec 2024 15:50:23 +0800
+
+sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
+  * Add support for S9620-54DC
+
+ -- Ufispace <alex.hsia@ufispace.com>  TUe, 16 Jun 2026 16:50:23 +0800
 
 sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
   * Add support for S9321-64E
 
- -- Ufispace <nonodark.huang@ufispace.com>  Fri, 14 Feb 2025 16:01:23 +0800
+ -- Ufispace <nonodark.huang@ufispace.com>  Mon, 23 Sep 2024 15:50:23 +0800
+
+sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
+  * Add support for S9321-64EO
+
+ -- Ufispace <nonodark.huang@ufispace.com>  Thu, 26 Dec 2024 18:19:23 +0800
 
 sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
 
-  * Add support for S9301-32D
+  * Add support for S9510-28DC
+
+ -- Ufispace <nonodark.huang@ufispace.com>  Thu, 19 Sep 2024 15:50:23 +0800
+
+sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
+
+  * Add support for S6301-56STP
+
+ -- Ufispace <leo.yt.lin@ufispace.com>  Mon, 6 May 2024 15:50:23 +0800
+
+sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
+
   * Add support for S9301-32DB
 
- -- ufispace <leo.yt.lin@ufispace.com>  Mon, 06 May 2024 17:54:25 +0800
+ -- Ufispace <leo.yt.lin@ufispace.com>  Thu, 9 Sep 2023 15:50:23 +0800
 
 sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
 
@@ -34,7 +70,7 @@ sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
 
 sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
 
-  * Add support for S8901-54XC 
+  * Add support for S8901-54XC
 
  -- Ufispace <jason.cy.tsai@ufispace.com>  Thu, 27 Jul 2023 11:12:21 +0800
 
@@ -49,4 +85,10 @@ sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
   * Add support for S9300-32D.
 
  -- Ufispace <leo.yt.lin@ufispace.com>  Thur, 27 Apr 2023 17:10:58 +0800
+
+sonic-ufispace-platform-modules (1.0.0) unstable; urgency=low
+
+  * Add support for S9301-32D.
+
+ -- Ufispace <leo.yt.lin@ufispace.com>  Tue, 19 Apr 2022 17:10:58 +0800
 

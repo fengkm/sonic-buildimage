@@ -14,6 +14,13 @@
         {
             "inserted": "1",
             "removed": "0"
+        },
+        "xcvr_reset":
+        {
+           "i2c":
+           {
+                "valmap": {"0":true, "1":false}
+           }
         }
     },
 
@@ -39,15 +46,15 @@
         {
             "bmc":
             {
-                "valmap": {"0": "UNKNOWN", "1":"INTAKE", "2":"EXHAUST"}
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
             }
         },
         "psu_support_list":
         [
-            {"Manufacturer": "DELTA","Name": "ECD14010030", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Type":"AC", "Dir": "EXHAUST"},
-            {"Manufacturer": "DELTA","Name": "ECD25020028", "MaxSpd": "PSU_DC_FAN_MAX_SPEED", "Type":"DC", "Dir": "EXHAUST"},
-            {"Manufacturer": "DELTA","Name": "DPS-2400MB C", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Type":"AC", "Dir": "EXHAUST"},
-            {"Manufacturer": "DELTA","Name": "TDPS-2400MB-3 A", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Type":"AC", "Dir": "INTAKE"}
+            {"Manufacturer": "DELTA","Name": "ECD14010030", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Type":"AC", "Dir": "exhaust"},
+            {"Manufacturer": "DELTA","Name": "ECD25020028", "MaxSpd": "PSU_DC_FAN_MAX_SPEED", "Type":"DC", "Dir": "exhaust"},
+            {"Manufacturer": "DELTA","Name": "DPS-2400MB C", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Type":"AC", "Dir": "exhaust"},
+            {"Manufacturer": "DELTA","Name": "TDPS-2400MB-3 A", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Type":"AC", "Dir": "intake"}
         ],
 
         "valmap": {"PSU_AC_FAN_MAX_SPEED": "25000", "PSU_DC_FAN_MAX_SPEED":"32500", "DEFAULT_TYPE": "AC"}
@@ -59,7 +66,7 @@
         {
             "bmc":
             {
-                "valmap": {"0": "UNKNOWN", "1":"INTAKE", "2":"EXHAUST"}
+                "valmap": {"0": "N/A", "1":"intake", "2":"exhaust"}
             }
         },
 

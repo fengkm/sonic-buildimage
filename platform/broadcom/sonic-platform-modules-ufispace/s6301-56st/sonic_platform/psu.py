@@ -84,4 +84,11 @@ class Psu(PddfPsu):
 
         return ptype
 
+    def get_revision(self):
+        """
+        Retrieves the hardware revision of the device
 
+        Returns:
+            string: Revision value of device
+        """
+        return "N/S"

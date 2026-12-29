@@ -1,0 +1,79 @@
+{
+
+    "XCVR":
+    {
+        "xcvr_present":
+        {
+           "i2c":
+           {
+               "valmap-SFP+": {"0":true, "1":false }
+           }
+
+        },
+        "plug_status":
+        {
+            "inserted": "1",
+            "removed": "0"
+        },
+        "xcvr_reset":
+        {
+           "i2c":
+           {
+                "valmap": {"0":true, "1":false}
+           }
+        }
+    },
+    "PSU":
+    {
+        "psu_present":
+        {
+            "i2c":
+            {
+                "valmap": { "1":true, "0":false }
+            },
+            "bmc":
+            {
+                "valmap": { "1":true, "0":false }
+            }
+        },
+
+        "psu_power_good":
+        {
+            "i2c":
+            {
+                "valmap": { "1": true, "0":false }
+            }
+        },
+        
+        "psu_support_list":
+        [
+            {"Manufacturer": "FSPGROUP","Name": "YPEE0920EM-1A03P10", "MaxSpd": "PSU_AC_FAN_MAX_SPEED", "Dir": "exhaust", "Type": "AC" }
+        ],
+        "valmap": {"PSU_FAN_MAX_SPEED": "26000", "PSU_AC_FAN_MAX_SPEED": "26000", "PSU_DC_FAN_MAX_SPEED":"26000", "DEFAULT_TYPE": "AC"}
+    },
+
+    "FAN":
+    {
+        "direction":
+        {
+            "i2c":
+            {
+                "valmap": {"0":"intake", "1":"exhaust"}
+            }
+        },
+
+        "present":
+        {
+            "i2c":
+            {
+                "valmap": {"1":true, "0":false}
+            }
+        },
+
+        "FAN_MAX_SPEED":"25000"
+    },
+    "REBOOT_CAUSE":
+    {
+        "reboot_cause_file": "/host/reboot-cause/reboot-cause.txt"
+    }
+}

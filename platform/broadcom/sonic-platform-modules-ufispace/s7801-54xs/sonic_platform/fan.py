@@ -17,12 +17,12 @@ class Fan(PddfFan):
     # Provide the functions/variables below for which implementation is to be overwritten
     # Since psu_fan airflow direction cant be read from sysfs, it is fixed as 'F2B' or 'intake'
 
-    def get_mfr_id(self):
+    def _get_psu_mfr_id(self):
         """
-        Retrieves the manufacturer id of the device
+        Retrieves the manufacturer id of the psu device
 
         Returns:
-            string: Manufacturer Id of device
+            string: Manufacturer Id of psu device
         """
         if self.is_psu_fan:
             device = "PSU{}".format(self.fans_psu_index)
@@ -41,12 +41,12 @@ class Fan(PddfFan):
 
         return mfr.rstrip('\n')
 
-    def get_model(self):
+    def _get_psu_model(self):
         """
-        Retrieves the model number (or part number) of the device
+        Retrieves the model number (or part number) of the psu device
 
         Returns:
-            string: Model/part number of device
+            string: Model/part number of psu device
         """
         if self.is_psu_fan:
             device = "PSU{}".format(self.fans_psu_index)
@@ -73,8 +73,8 @@ class Fan(PddfFan):
             An Integer, the max speed
         """
         if self.is_psu_fan:
-            mfr = self.get_mfr_id()
-            model = self.get_model()
+            mfr = self._get_psu_mfr_id()
+            model = self._get_psu_model()
 
             max_speed = int(self.plugin_data['PSU']['valmap']['PSU_FAN_MAX_SPEED_AC'])
             if mfr and model :
@@ -86,23 +86,6 @@ class Fan(PddfFan):
             max_speed = int(self.plugin_data['FAN']['FAN_MAX_SPEED'])
 
         return max_speed
-
-    def get_speed(self):
-        """
-        Retrieves the speed of fan as a percentage of full speed
-
-        Returns:
-            An integer, the percentage of full fan speed, in the range 0 (off)
-                 to 100 (full speed)
-        """
-        speed_percentage = 0
-
-        max_speed = self.get_max_speed()
-        rpm_speed = self.get_speed_rpm()
-
-        speed_percentage = round((rpm_speed*100)/max_speed)
-
-        return min(speed_percentage, 100)
 
     def get_presence(self):
         """
@@ -133,6 +116,23 @@ class Fan(PddfFan):
 
         return status
 
+    def get_speed(self):
+        """
+        Retrieves the speed of fan as a percentage of full speed
+
+        Returns:
+            An integer, the percentage of full fan speed, in the range 0 (off)
+                 to 100 (full speed)
+        """
+        speed_percentage = 0
+
+        max_speed = self.get_max_speed()
+        rpm_speed = self.get_speed_rpm()
+
+        speed_percentage = round((rpm_speed*100)/max_speed)
+
+        return min(speed_percentage, 100)
+
     def get_target_speed(self):
         """
         Retrieves the target (expected) speed of the fan
@@ -142,17 +142,20 @@ class Fan(PddfFan):
         """
         return self.get_speed()
 
-    def set_speed(self, speed):
+    def get_model(self):
         """
-        Sets the fan speed
-
-        Args:
-            speed: An integer, the percentage of full fan speed to set fan to,
-                   in the range 0 (off) to 100 (full speed)
+        Retrieves the model number (or part number) of the device
 
         Returns:
-            A boolean, True if speed is set successfully, False if not
+            string: Model/part number of device
         """
+        return 'N/A'
 
-        print("Setting Fan speed is not allowed")
-        return False
+    def get_serial(self):
+        """
+        Retrieves the serial number of the device
+
+        Returns:
+            string: Serial number of device
+        """
+        return 'N/A'

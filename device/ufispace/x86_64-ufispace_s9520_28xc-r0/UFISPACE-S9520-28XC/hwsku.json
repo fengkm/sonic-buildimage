@@ -1,0 +1,88 @@
+{
+    "interfaces": {
+        "Ethernet0": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet4": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet8": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet12": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet16": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet17": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet18": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet19": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet20": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet21": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet22": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet23": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet24": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet25": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet26": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet27": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet28": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet29": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet30": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet31": {
+            "default_brkout_mode": "1x25G"
+        },
+        "Ethernet32": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet33": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet34": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet35": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet36": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet37": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet38": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet39": {
+            "default_brkout_mode": "1x50G"
+        }
+    }
+}

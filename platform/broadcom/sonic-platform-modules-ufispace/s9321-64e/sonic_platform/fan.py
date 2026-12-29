@@ -17,12 +17,12 @@ class Fan(PddfFan):
     # Provide the functions/variables below for which implementation is to be overwritten
     # Since psu_fan airflow direction cant be read from sysfs, it is fixed as 'F2B' or 'intake'
 
-    def get_mfr_id(self):
+    def _get_psu_mfr_id(self):
         """
-        Retrieves the manufacturer id of the device
+        Retrieves the manufacturer id of the psu device
 
         Returns:
-            string: Manufacturer Id of device
+            string: Manufacturer Id of psu device
         """
         if self.is_psu_fan:
             device = "PSU{}".format(self.fans_psu_index)
@@ -41,12 +41,12 @@ class Fan(PddfFan):
 
         return mfr.rstrip('\n')
 
-    def get_model(self):
+    def _get_psu_model(self):
         """
-        Retrieves the model number (or part number) of the device
+        Retrieves the model number (or part number) of the psu device
 
         Returns:
-            string: Model/part number of device
+            string: Model/part number of psu device
         """
         if self.is_psu_fan:
             device = "PSU{}".format(self.fans_psu_index)
@@ -73,8 +73,8 @@ class Fan(PddfFan):
             An string, the model name
         """
         if self.is_psu_fan:
-            mfr = self.get_mfr_id()
-            model = self.get_model()
+            mfr = self._get_psu_mfr_id()
+            model = self._get_psu_model()
 
             max_speed = int(self.plugin_data['PSU']['valmap']['PSU_AC_FAN_MAX_SPEED'])
             if mfr and model :
@@ -126,10 +126,10 @@ class Fan(PddfFan):
             A string, either FAN_DIRECTION_INTAKE or FAN_DIRECTION_EXHAUST
             depending on fan direction
         """
-        dir = "EXHAUST"
+        dir = self.FAN_DIRECTION_EXHAUST
         if self.is_psu_fan:
-            mfr = self.get_mfr_id()
-            model = self.get_model()
+            mfr = self._get_psu_mfr_id()
+            model = self._get_psu_model()
 
             if mfr and model :
                 for dev in self.plugin_data['PSU']['psu_support_list']:
@@ -137,7 +137,7 @@ class Fan(PddfFan):
                         dir = dev['Dir']
                         break
         else:
-            dir = "EXHAUST"
+            dir = self.FAN_DIRECTION_EXHAUST
 
         return dir
 
@@ -166,3 +166,21 @@ class Fan(PddfFan):
                  to 100 (full speed)
         """
         return self.get_speed()
+
+    def get_model(self):
+        """
+        Retrieves the model number (or part number) of the device
+
+        Returns:
+            string: Model/part number of device
+        """
+        return 'N/A'
+
+    def get_serial(self):
+        """
+        Retrieves the serial number of the device
+
+        Returns:
+            string: Serial number of device
+        """
+        return 'N/A'

@@ -1,0 +1,124 @@
+{
+    "interfaces": {
+        "Ethernet0": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet2": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet4": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet6": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet8": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet12": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet16": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet20": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet24": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet28": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet32": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet36": {
+            "default_brkout_mode": "1x100G"
+        },
+        "Ethernet40": {
+            "default_brkout_mode": "1x400G"
+        },
+        "Ethernet44": {
+            "default_brkout_mode": "1x400G"
+        },
+        "Ethernet48": {
+            "default_brkout_mode": "1x400G"
+        },
+        "Ethernet52": {
+            "default_brkout_mode": "1x400G"
+        },
+        "Ethernet56": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet57": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet58": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet59": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet60": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet61": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet62": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet63": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet64": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet65": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet66": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet67": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet68": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet69": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet70": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet71": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet72": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet73": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet74": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet75": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet76": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet77": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet78": {
+            "default_brkout_mode": "1x50G"
+        },
+        "Ethernet79": {
+            "default_brkout_mode": "1x50G"
+        }
+    }
+}

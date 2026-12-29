@@ -1,0 +1,873 @@
+#2026.7.13 R0.1 
+
+port_priorities=8
+port_priorities_sch=8
+port_priorities_0=2
+port_priorities_200=2
+port_priorities_201=2
+port_priorities_202=2
+port_priorities_203=2
+port_priorities_rcy=2
+appl_param_oam_enable=0
+
+dpp_db_path=/usr/share/bcm/db
+rif_id_max=0x2000
+trunk_group_max_members=128
+port_init_cl72.BCM8849X=0
+port_priorities_d3c.BCM8849X=8
+port_priorities_cd.BCM8849X=8
+port_priorities_ce.BCM8849X=8
+port_priorities_le.BCM8849X=8
+port_priorities_xe.BCM8849X=8
+port_priorities_ge.BCM8849X=8
+
+soc_family.BCM8849X=BCM8849X
+
+
+# Set Ref Clock [Mhz]
+# 1: 156.25
+# 2: 312.5
+serdes_nif_clk_freq_in1=2
+
+# Timing
+phy_1588_dpll_frequency_lock.BCM8849X=1
+custom_feature_ts_pll_internal_clock_reference.BCM8849X=1
+
+# Internal MDIO divisor and divisor delay
+rate_int_mdio_divisor.BCM8849X=62
+mdio_output_delay_int.BCM8849X=25
+# External MDIO divisor and divisor delay
+rate_ext_mdio_divisor.BCM8849X=62
+mdio_output_delay_ext.BCM8849X=14
+
+####################################################
+##Reference applications related properties - Start
+####################################################
+## Enable/disable All applications
+#appl_enable.BCM8849X=0
+
+## Multi device system: 2 FAPs in CLOS mode (fabric_connect_mode set to "FE").
+## FAP modid set to 2 for unit 2, and 0 for unit != 2. 
+## Setting diag_chassis to 1 will configure appl_param_nof_devices=2
+#diag_chassis=1
+
+# rcy_mirror ports range, rcy_mirror ports in this range will be dynamically created during sniff application
+# and mapped to forward ports to enable egress sniffing
+appl_param_rcy_mirror_ports_range.BCM8849X=500-1000
+
+# SRv6 application parameters for PSP and Reduced
+#appl_param_srv6_psp_enable.BCM8849X=0
+#appl_param_srv6_reduce_enable.BCM8849X=0
+
+# SRv6 application parameter for enabling 64b prefix in GSID (default is 48b)
+#appl_param_srv6_gsid_prefix_64b_enable.BCM8849X=0
+
+# configure default intr_clear_fail_threshold
+appl_param_clear_fail_threshold.BCM8849X=5
+####################################################
+##Reference applications related properties - End
+####################################################
+
+###Default interfaces for Q3A/U/N
+#CPU interfaces
+ucode_port_0.BCM8849X=CPU.0:core_0.0
+ucode_port_200.BCM8849X=CPU.8:core_0.200
+ucode_port_201.BCM8849X=CPU.16:core_0.201
+ucode_port_202.BCM8849X=CPU.24:core_0.202
+ucode_port_203.BCM8849X=CPU.32:core_0.203
+#DUMMY interface
+#ucode_port_78.BCM8849X=DUMMY0:core_0.78
+#ucode_port_79.BCM8849X=DUMMY1:core_0.79
+
+#CPU interfaces on adapter
+ucode_port_0.BCM8849X_ADAPTER=CPU.0:core_0.0
+ucode_port_200.BCM8849X_ADAPTER=CPU.8:core_0.200
+ucode_port_201.BCM8849X_ADAPTER=CPU.16:core_0.201
+ucode_port_202.BCM8849X_ADAPTER=CPU.24:core_0.202
+ucode_port_203.BCM8849X_ADAPTER=CPU.32:core_0.203
+
+
+#parameters needed in order to work with 800G optics
+# port_tx_pam4_precoder_d3c.BCM8849X=disable
+# serdes_lane_config_channel_mode_d3c.BCM8849X=force_nr
+
+#parameters needed in order to improve the signal quality of 10G ixia port
+serdes_lane_config_media_type_13.BCM8849X=optics
+
+#Disabling link-training is mandatory when working vs Ixia 100G/400G/800G.
+#port_init_cl72_1.BCM8849X=0
+#port_init_cl72_13.BCM8849X=0
+#port_init_cl72_14.BCM8849X=0
+#port_init_cl72_15.BCM8849X=0
+#port_init_cl72_16.BCM8849X=0
+#port_init_cl72_17.BCM8849X=0
+#port_fec_ce17.BCM8849X=2
+
+#special ports
+ucode_port_230.BCM8849X=EVENTOR:core_0.230
+ucode_port_240.BCM8849X=OLP0:core_0.240
+ucode_port_241.BCM8849X=OLP1:core_0.241
+ucode_port_232.BCM8849X=OAMP:core_0.232
+ucode_port_232.BCM8849X_ADAPTER=OAMP:core_0.232
+
+#RCY ports
+ucode_port_221.BCM8849X=RCY.21:core_0.221
+tm_port_header_type_in_221.BCM8849X=IBCH1_MODE
+
+#RCY port for 2nd pass MC Ingress+Ingress
+ucode_port_245.BCM8849X=RCY.25:core_0.245
+tm_port_header_type_out_245.BCM8849X=FABRIC_SYS_HEADERS
+tm_port_header_type_in_245.BCM8849X=FABRIC_SYS_HEADERS
+
+#RCY port for 2nd pass MC Fabric+Ingress
+ucode_port_255.BCM8849X=RCY.29:core_0.255:mc
+tm_port_header_type_out_255.BCM8849X=FABRIC_SYS_HEADERS
+tm_port_header_type_in_255.BCM8849X=FABRIC_SYS_HEADERS
+
+# SAT
+ucode_port_218.BCM8849X=SAT:core_0.218
+tm_port_header_type_out_218.BCM8849X=CPU
+tm_port_header_type_in_218.BCM8849X=INJECTED_2
+port_init_speed_sat.BCM8849X=400000
+
+
+## Enbale XLRange mode. 0 - Disable (Default), 1 - Enable
+# custom_feature_enable_xlrange_mode=1
+
+#########################
+### High Availability ###
+#########################
+#if warmboot is not needed this property can be deleted
+#warmboot_support.BCM8849X=on
+#warmboot_support.BCM8849X_ADAPTER=on
+
+#size of memory block pre-allocated for sw-state use when working with warmboot_support=on
+sw_state_max_size.BCM8849X=1400000000
+sw_state_max_size.BCM8849X_ADAPTER=1400000000
+
+#location of warmboot NV memory
+#Allowed options for dnx are - 3:external storage in filesystem 4:driver will save the state directly in shared memory 
+stable_location.BCM8849X=4
+stable_location.BCM8849X_ADAPTER=3
+
+# Note that each unit should have a unique filename and that adapter does not play well with tmp and dev/shm folders.
+stable_filename.BCM8849X_ADAPTER=warmboot_data_0
+stable_filename.BCM8849X=/dev/shm/warmboot_data_0
+stable_filename.1.BCM8849X=/dev/shm/warmboot_data_1
+stable_filename.2.BCM8849X=/dev/shm/warmboot_data_2
+
+#Maximum size for NVM used for WB storage, must be larger than sw_state_max_size.BCM8849X
+stable_size.BCM8849X=1450000000
+stable_size.BCM8849X_ADAPTER=1450000000
+
+#disable Error Recovery
+#error_recovery_support.BCM8849X=off
+#error_recovery_support.BCM8849X_ADAPTER=off
+
+#counter stat interval
+bcm_stat_interval.BCM8849X_ADAPTER=1000000
+
+
+#########################
+#########################
+#########################
+
+### MDB configuration ###
+mdb_profile.BCM8849X=Elastic-Balanced
+
+### Enable Descriptor-DMA ###
+dma_desc_aggregator_chain_length_max.BCM8849X=256
+dma_desc_aggregator_buff_size_kb.BCM8849X=32
+dma_desc_aggregator_enable_specific_MDB_LPM.BCM8849X=1
+dma_desc_aggregator_enable_specific_MDB_FEC.BCM8849X=1
+dma_desc_aggregator_enable_specific_INIT.BCM8849X=1
+
+### Outlif configuration ###
+outlif_logical_to_physical_phase_map_1.BCM8849X=S1
+outlif_logical_to_physical_phase_map_2.BCM8849X=L1
+outlif_logical_to_physical_phase_map_3.BCM8849X=XL
+outlif_logical_to_physical_phase_map_4.BCM8849X=L2
+outlif_logical_to_physical_phase_map_5.BCM8849X=M1
+outlif_logical_to_physical_phase_map_6.BCM8849X=M2
+outlif_logical_to_physical_phase_map_7.BCM8849X=M3
+outlif_logical_to_physical_phase_map_8.BCM8849X=S2
+
+### Outlif data granularity configuration ###
+outlif_physical_phase_data_granularity_S1.BCM8849X=60
+outlif_physical_phase_data_granularity_S2.BCM8849X=60
+outlif_physical_phase_data_granularity_M1.BCM8849X=60
+outlif_physical_phase_data_granularity_M2.BCM8849X=60
+outlif_physical_phase_data_granularity_M3.BCM8849X=60
+outlif_physical_phase_data_granularity_L1.BCM8849X=60
+outlif_physical_phase_data_granularity_L2.BCM8849X=60
+outlif_physical_phase_data_granularity_XL.BCM8849X=60
+
+# PMF Map payload size, can be any of 30/60/120
+pmf_maps_payload_size.BCM8849X=30
+
+# Set CPU to work with PTCHoITMH header incoming direction and CPU - system headers + network headers outgoing direction
+tm_port_header_type_in_0.BCM8849X=INJECTED_2
+tm_port_header_type_out_0.BCM8849X=CPU
+
+tm_port_header_type_in_200.BCM8849X=INJECTED_2_PP
+tm_port_header_type_out_200.BCM8849X=ETH
+tm_port_header_type_in_201.BCM8849X=INJECTED_2_PP
+tm_port_header_type_out_201.BCM8849X=ETH
+tm_port_header_type_in_202.BCM8849X=INJECTED_2_PP
+tm_port_header_type_out_202.BCM8849X=ETH
+tm_port_header_type_in_203.BCM8849X=INJECTED_2_PP
+tm_port_header_type_out_203.BCM8849X=ETH
+
+# set EVENTOR port to work with PTCHoITMH
+tm_port_header_type_in_230.BCM8849X=INJECTED_2
+
+#OAMP
+tm_port_header_type_in_232.BCM8849X=INJECTED_2
+tm_port_header_type_out_232.BCM8849X=ENCAP_EXTERNAL_CPU
+#OLP
+tm_port_header_type_in_240.BCM8849X=TM
+tm_port_header_type_out_240.BCM8849X=ETH
+tm_port_header_type_in_241.BCM8849X=TM
+tm_port_header_type_out_241.BCM8849X=ETH
+tm_port_header_type_in_79.BCM8849X=TM
+
+## Fabric transmission mode
+# Set the Connect mode to the Fabric
+# Options: FE - presence of a Fabric device (single stage)
+#          SINGLE_FAP - stand-alone device
+#          MESH - devices in Mesh
+# Note: If 'diag_chassis' is on, value will be override in dnx.soc
+#       to be FE instead of SINGLE_FAP.
+fabric_connect_mode.BCM8849X=SINGLE_FAP
+
+### Fabric configuration ###
+#SFI speed rate
+port_init_speed_fabric.BCM8849X=106250
+
+#NIF default speeds
+port_init_speed_ge.BCM8849X=1000
+port_init_speed_xe.BCM8849X=25000
+port_init_speed_xl.BCM8849X=40000
+port_init_speed_le.BCM8849X=50000
+port_init_speed_ce.BCM8849X=100000
+port_init_speed_cc.BCM8849X=200000
+port_init_speed_cd.BCM8849X=400000
+port_init_speed_d3c.BCM8849X=800000
+
+### import SoC properties that shared with Ucode
+import config-qumran3a-ucode.bcm
+
+custom_feature_adapter_do_collect_enable.BCM8849X_ADAPTER=1
+mem_cache_enable_all.BCM8849X_ADAPTER=1
+
+custom_feature_statdma_enable.BCM8849X_ADAPTER=0
+custom_feature_use_new_access.BCM8849X_ADAPTER=1
+
+# Maximal bandwidth of a single port on the device (in Mega-bits-per-second).
+# Used to improve granularity of SCH port-TC and port-TCG shapers
+# Default: 1000000 (1T).
+maximal_port_bandwidth.BCM8849X=1000000
+
+# Set statically the region mode per region id
+# 0: queue connectors only.
+# 3: [default] SE only (SharingOrder = Low-To-High)
+# 7: SE only (SharingOrder = High-To-Low)
+dtm_flow_mapping_mode_region_33.BCM8849X=3
+dtm_flow_mapping_mode_region_34.BCM8849X=3
+dtm_flow_mapping_mode_region_35.BCM8849X=3
+dtm_flow_mapping_mode_region_36.BCM8849X=3
+dtm_flow_mapping_mode_region_37.BCM8849X=3
+dtm_flow_mapping_mode_region_38.BCM8849X=3
+dtm_flow_mapping_mode_region_39.BCM8849X=3
+dtm_flow_mapping_mode_region_40.BCM8849X=3
+dtm_flow_mapping_mode_region_41.BCM8849X=3
+dtm_flow_mapping_mode_region_42.BCM8849X=7
+dtm_flow_mapping_mode_region_43.BCM8849X=3
+dtm_flow_mapping_mode_region_44.BCM8849X=3
+
+# Set nof remote cores
+dtm_flow_nof_remote_cores_region.BCM8849X=1
+
+# interrupt mode
+polled_irq_mode.BCM8849X_ADAPTER=1
+polled_irq_delay.BCM8849X_ADAPTER=200000
+
+
+dram_temperature_monitor_enable.BCM8849X_ADAPTER=0
+
+#configurations dedicated for each specific SKU goes here
+#import dnx3-config-skus/config-q3a-skus.bcm
+
+#Enable init time/mem/swstate logging and test features
+#custom_feature_time_log_en.BCM8849X=1
+#custom_feature_mem_test_en.BCM8849X=1
+#custom_feature_mem_log_en.BCM8849X=1
+#custom_feature_swstate_log_en.BCM8849X=1
+
+# Run the init sequence with multi threading.
+custom_feature_multithread_en.BCM8849X=1
+
+
+# NIF ports Configuration for Q3U
+
+# Port 0
+ucode_port_1.BCM8849X=XE48:core_0.1
+
+# Port 1
+ucode_port_2.BCM8849X=XE49:core_0.2
+
+# Port 2
+ucode_port_3.BCM8849X=XE50:core_0.3
+
+# Port 3
+ucode_port_4.BCM8849X=XE51:core_0.4
+
+# Port 4
+ucode_port_5.BCM8849X=XE52:core_0.5
+
+# Port 5
+ucode_port_6.BCM8849X=XE53:core_0.6
+
+# Port 6
+ucode_port_7.BCM8849X=XE54:core_0.7
+
+# Port 7
+ucode_port_8.BCM8849X=XE55:core_0.8
+
+# Port 8
+ucode_port_9.BCM8849X=XE40:core_0.9
+
+# Port 9
+ucode_port_10.BCM8849X=XE41:core_0.10
+
+# Port 10
+ucode_port_11.BCM8849X=XE42:core_0.11
+
+# Port 11
+ucode_port_12.BCM8849X=XE43:core_0.12
+
+# Port 12
+ucode_port_13.BCM8849X=XE44:core_0.13
+
+# Port 13
+ucode_port_14.BCM8849X=XE45:core_0.14
+
+# Port 14
+ucode_port_15.BCM8849X=XE46:core_0.15
+
+# Port 15
+ucode_port_16.BCM8849X=XE47:core_0.16
+
+# Port 16
+ucode_port_17.BCM8849X=XE32:core_0.17
+
+# Port 17
+ucode_port_18.BCM8849X=XE33:core_0.18
+
+# Port 18
+ucode_port_19.BCM8849X=XE34:core_0.19
+
+# Port 19
+ucode_port_20.BCM8849X=XE35:core_0.20
+
+# Port 20
+ucode_port_21.BCM8849X=XE36:core_0.21
+
+# Port 21
+ucode_port_22.BCM8849X=XE37:core_0.22
+
+# Port 22
+ucode_port_23.BCM8849X=XE38:core_0.23
+
+# Port 23
+ucode_port_24.BCM8849X=XE39:core_0.24
+
+# Port 24
+ucode_port_25.BCM8849X=XE24:core_0.25
+
+# Port 25
+ucode_port_26.BCM8849X=XE25:core_0.26
+
+# Port 26
+ucode_port_27.BCM8849X=XE26:core_0.27
+
+# Port 27
+ucode_port_28.BCM8849X=XE27:core_0.28
+
+# Port 28
+ucode_port_29.BCM8849X=XE28:core_0.29
+
+# Port 29
+ucode_port_30.BCM8849X=XE29:core_0.30
+
+# Port 30
+ucode_port_31.BCM8849X=XE30:core_0.31
+
+# Port 31
+ucode_port_32.BCM8849X=XE31:core_0.32
+
+# Port 32
+ucode_port_33.BCM8849X=XE16:core_0.33
+
+# Port 33
+ucode_port_34.BCM8849X=XE17:core_0.34
+
+# Port 34
+ucode_port_35.BCM8849X=XE18:core_0.35
+
+# Port 35
+ucode_port_36.BCM8849X=XE19:core_0.36
+
+# Port 36
+ucode_port_37.BCM8849X=XE20:core_0.37
+
+# Port 37
+ucode_port_38.BCM8849X=XE21:core_0.38
+
+# Port 38
+ucode_port_39.BCM8849X=XE22:core_0.39
+
+# Port 39
+ucode_port_40.BCM8849X=XE23:core_0.40
+
+# Port 40
+ucode_port_41.BCM8849X=LGE8:core_0.41
+
+# Port 41
+ucode_port_42.BCM8849X=LGE9:core_0.42
+
+# Port 42
+ucode_port_43.BCM8849X=LGE10:core_0.43
+
+# Port 43
+ucode_port_44.BCM8849X=LGE11:core_0.44
+
+# Port 44
+ucode_port_45.BCM8849X=LGE12:core_0.45
+
+# Port 45
+ucode_port_46.BCM8849X=LGE13:core_0.46
+
+# Port 46
+ucode_port_47.BCM8849X=LGE14:core_0.47
+
+# Port 47
+ucode_port_48.BCM8849X=LGE15:core_0.48
+
+# Port 48
+ucode_port_49.BCM8849X=CGE2_1:core_0.49
+
+# Port 49
+ucode_port_53.BCM8849X=CGE2_0:core_0.53
+
+# Port 50
+ucode_port_57.BCM8849X=CGE2_3:core_0.57
+
+# Port 51
+ucode_port_61.BCM8849X=CGE2_2:core_0.61
+
+# Port 52
+ucode_port_65.BCM8849X=CDGE4_16:core_0.65
+# 400G <-> PHY 
+port_init_cl72_65.BCM8849X=1
+# Port 53
+ucode_port_73.BCM8849X=CDGE4_17:core_0.73
+# 400G <-> PHY 
+port_init_cl72_73.BCM8849X=1
+
+#Polarity configuration required for Broadcom BCM88490 board
+phy_rx_polarity_flip.BCM8849X=0
+phy_tx_polarity_flip.BCM8849X=0
+
+#NIF Rx Polarity
+# NIF50_0 PORT 49
+phy_rx_polarity_flip_phy0.BCM8849X=0
+phy_rx_polarity_flip_phy1.BCM8849X=0
+# NIF50_0 PORT 48
+phy_rx_polarity_flip_phy2.BCM8849X=0
+phy_rx_polarity_flip_phy3.BCM8849X=0
+# NIF50_0 PORT 51
+phy_rx_polarity_flip_phy4.BCM8849X=0
+phy_rx_polarity_flip_phy5.BCM8849X=0
+# NIF50_0 PORT 50
+phy_rx_polarity_flip_phy6.BCM8849X=0
+phy_rx_polarity_flip_phy7.BCM8849X=0
+
+# NIF50_1 PORT 40
+phy_rx_polarity_flip_phy8.BCM8849X=0
+# NIF50_1 PORT 41
+phy_rx_polarity_flip_phy9.BCM8849X=0
+# NIF50_1 PORT 42
+phy_rx_polarity_flip_phy10.BCM8849X=0
+# NIF50_1 PORT 43
+phy_rx_polarity_flip_phy11.BCM8849X=0
+# NIF50_1 PORT 44
+phy_rx_polarity_flip_phy12.BCM8849X=0
+# NIF50_1 PORT 45
+phy_rx_polarity_flip_phy13.BCM8849X=0
+# NIF50_1 PORT 46
+phy_rx_polarity_flip_phy14.BCM8849X=0
+# NIF50_1 PORT 47
+phy_rx_polarity_flip_phy15.BCM8849X=0
+
+# NIF50_2 PORT 32
+phy_rx_polarity_flip_phy16.BCM8849X=0
+# NIF50_2 PORT 33
+phy_rx_polarity_flip_phy17.BCM8849X=0
+# NIF50_2 PORT 34
+phy_rx_polarity_flip_phy18.BCM8849X=0
+# NIF50_2 PORT 35
+phy_rx_polarity_flip_phy19.BCM8849X=0
+# NIF50_2 PORT 36
+phy_rx_polarity_flip_phy20.BCM8849X=0
+# NIF50_2 PORT 37
+phy_rx_polarity_flip_phy21.BCM8849X=0
+# NIF50_2 PORT 38
+phy_rx_polarity_flip_phy22.BCM8849X=0
+# NIF50_2 PORT 39
+phy_rx_polarity_flip_phy23.BCM8849X=0
+
+# NIF50_3 PORT 24
+phy_rx_polarity_flip_phy24.BCM8849X=0
+# NIF50_3 PORT 25
+phy_rx_polarity_flip_phy25.BCM8849X=0
+# NIF50_3 PORT 26
+phy_rx_polarity_flip_phy26.BCM8849X=0
+# NIF50_3 PORT 27
+phy_rx_polarity_flip_phy27.BCM8849X=0
+# NIF50_3 PORT 28
+phy_rx_polarity_flip_phy28.BCM8849X=0
+# NIF50_3 PORT 29
+phy_rx_polarity_flip_phy29.BCM8849X=0
+# NIF50_3 PORT 30
+phy_rx_polarity_flip_phy30.BCM8849X=0
+# NIF50_3 PORT 31
+phy_rx_polarity_flip_phy31.BCM8849X=0
+
+# NIF50_4 PORT 16
+phy_rx_polarity_flip_phy32.BCM8849X=0
+# NIF50_4 PORT 17
+phy_rx_polarity_flip_phy33.BCM8849X=0
+# NIF50_4 PORT 18
+phy_rx_polarity_flip_phy34.BCM8849X=0
+# NIF50_4 PORT 19
+phy_rx_polarity_flip_phy35.BCM8849X=0
+# NIF50_4 PORT 20
+phy_rx_polarity_flip_phy36.BCM8849X=0
+# NIF50_4 PORT 21
+phy_rx_polarity_flip_phy37.BCM8849X=0
+# NIF50_4 PORT 22
+phy_rx_polarity_flip_phy38.BCM8849X=0
+# NIF50_4 PORT 23
+phy_rx_polarity_flip_phy39.BCM8849X=0
+
+# NIF50_5 PORT 8
+phy_rx_polarity_flip_phy40.BCM8849X=0
+# NIF50_5 PORT 9
+phy_rx_polarity_flip_phy41.BCM8849X=0
+# NIF50_5 PORT 10
+phy_rx_polarity_flip_phy42.BCM8849X=0
+# NIF50_5 PORT 11
+phy_rx_polarity_flip_phy43.BCM8849X=0
+# NIF50_5 PORT 12
+phy_rx_polarity_flip_phy44.BCM8849X=0
+# NIF50_5 PORT 13
+phy_rx_polarity_flip_phy45.BCM8849X=0
+# NIF50_5 PORT 14
+phy_rx_polarity_flip_phy46.BCM8849X=0
+# NIF50_5 PORT 15
+phy_rx_polarity_flip_phy47.BCM8849X=0
+
+# NIF50_6 PORT 0
+phy_rx_polarity_flip_phy48.BCM8849X=0
+# NIF50_6 PORT 1
+phy_rx_polarity_flip_phy49.BCM8849X=0
+# NIF50_6 PORT 2
+phy_rx_polarity_flip_phy50.BCM8849X=0
+# NIF50_6 PORT 3
+phy_rx_polarity_flip_phy51.BCM8849X=0
+# NIF50_6 PORT 4
+phy_rx_polarity_flip_phy52.BCM8849X=0
+# NIF50_6 PORT 5
+phy_rx_polarity_flip_phy53.BCM8849X=0
+# NIF50_6 PORT 6
+phy_rx_polarity_flip_phy54.BCM8849X=0
+# NIF50_6 PORT 7
+phy_rx_polarity_flip_phy55.BCM8849X=0
+
+# NIF100_8 PORT 52
+phy_rx_polarity_flip_phy64.BCM8849X=0
+phy_rx_polarity_flip_phy65.BCM8849X=1
+phy_rx_polarity_flip_phy66.BCM8849X=0
+phy_rx_polarity_flip_phy67.BCM8849X=1
+# NIF100_8 PORT 53
+phy_rx_polarity_flip_phy68.BCM8849X=0
+phy_rx_polarity_flip_phy69.BCM8849X=1
+phy_rx_polarity_flip_phy70.BCM8849X=0
+phy_rx_polarity_flip_phy71.BCM8849X=1
+
+
+#NIF Tx Polarity
+# NIF50_0 PORT 49
+phy_tx_polarity_flip_phy0.BCM8849X=0
+phy_tx_polarity_flip_phy1.BCM8849X=1
+# NIF50_0 PORT 48
+phy_tx_polarity_flip_phy2.BCM8849X=0
+phy_tx_polarity_flip_phy3.BCM8849X=1
+# NIF50_0 PORT 51
+phy_tx_polarity_flip_phy4.BCM8849X=0
+phy_tx_polarity_flip_phy5.BCM8849X=0
+# NIF50_0 PORT 50
+phy_tx_polarity_flip_phy6.BCM8849X=1
+phy_tx_polarity_flip_phy7.BCM8849X=1
+
+# NIF50_1 PORT 40
+phy_tx_polarity_flip_phy8.BCM8849X=1
+# NIF50_1 PORT 41
+phy_tx_polarity_flip_phy9.BCM8849X=1
+# NIF50_1 PORT 42
+phy_tx_polarity_flip_phy10.BCM8849X=1
+# NIF50_1 PORT 43
+phy_tx_polarity_flip_phy11.BCM8849X=1
+# NIF50_1 PORT 44
+phy_tx_polarity_flip_phy12.BCM8849X=0
+# NIF50_1 PORT 45
+phy_tx_polarity_flip_phy13.BCM8849X=1
+# NIF50_1 PORT 46
+phy_tx_polarity_flip_phy14.BCM8849X=0
+# NIF50_1 PORT 47
+phy_tx_polarity_flip_phy15.BCM8849X=1
+
+# NIF50_2 PORT 32
+phy_tx_polarity_flip_phy16.BCM8849X=1
+# NIF50_2 PORT 33
+phy_tx_polarity_flip_phy17.BCM8849X=1
+# NIF50_2 PORT 34
+phy_tx_polarity_flip_phy18.BCM8849X=1
+# NIF50_2 PORT 35
+phy_tx_polarity_flip_phy19.BCM8849X=1
+# NIF50_2 PORT 36
+phy_tx_polarity_flip_phy20.BCM8849X=0
+# NIF50_2 PORT 37
+phy_tx_polarity_flip_phy21.BCM8849X=1
+# NIF50_2 PORT 38
+phy_tx_polarity_flip_phy22.BCM8849X=0
+# NIF50_2 PORT 39
+phy_tx_polarity_flip_phy23.BCM8849X=1
+
+# NIF50_3 PORT 24
+phy_tx_polarity_flip_phy24.BCM8849X=1
+# NIF50_3 PORT 25
+phy_tx_polarity_flip_phy25.BCM8849X=1
+# NIF50_3 PORT 26
+phy_tx_polarity_flip_phy26.BCM8849X=1
+# NIF50_3 PORT 27
+phy_tx_polarity_flip_phy27.BCM8849X=1
+# NIF50_3 PORT 28
+phy_tx_polarity_flip_phy28.BCM8849X=0
+# NIF50_3 PORT 29
+phy_tx_polarity_flip_phy29.BCM8849X=1
+# NIF50_3 PORT 30
+phy_tx_polarity_flip_phy30.BCM8849X=0
+# NIF50_3 PORT 31
+phy_tx_polarity_flip_phy31.BCM8849X=1
+
+# NIF50_4 PORT 16
+phy_tx_polarity_flip_phy32.BCM8849X=1
+# NIF50_4 PORT 17
+phy_tx_polarity_flip_phy33.BCM8849X=1
+# NIF50_4 PORT 18
+phy_tx_polarity_flip_phy34.BCM8849X=1
+# NIF50_4 PORT 19
+phy_tx_polarity_flip_phy35.BCM8849X=1
+# NIF50_4 PORT 20
+phy_tx_polarity_flip_phy36.BCM8849X=0
+# NIF50_4 PORT 21
+phy_tx_polarity_flip_phy37.BCM8849X=1
+# NIF50_4 PORT 22
+phy_tx_polarity_flip_phy38.BCM8849X=0
+# NIF50_4 PORT 23
+phy_tx_polarity_flip_phy39.BCM8849X=1
+
+# NIF50_5 PORT 8
+phy_tx_polarity_flip_phy40.BCM8849X=1
+# NIF50_5 PORT 9
+phy_tx_polarity_flip_phy41.BCM8849X=1
+# NIF50_5 PORT 10
+phy_tx_polarity_flip_phy42.BCM8849X=1
+# NIF50_5 PORT 11
+phy_tx_polarity_flip_phy43.BCM8849X=1
+# NIF50_5 PORT 12
+phy_tx_polarity_flip_phy44.BCM8849X=0
+# NIF50_5 PORT 13
+phy_tx_polarity_flip_phy45.BCM8849X=1
+# NIF50_5 PORT 14
+phy_tx_polarity_flip_phy46.BCM8849X=0
+# NIF50_5 PORT 15
+phy_tx_polarity_flip_phy47.BCM8849X=1
+
+# NIF50_6 PORT 0
+phy_tx_polarity_flip_phy48.BCM8849X=1
+# NIF50_6 PORT 1
+phy_tx_polarity_flip_phy49.BCM8849X=1
+# NIF50_6 PORT 2
+phy_tx_polarity_flip_phy50.BCM8849X=1
+# NIF50_6 PORT 3
+phy_tx_polarity_flip_phy51.BCM8849X=1
+# NIF50_6 PORT 4
+phy_tx_polarity_flip_phy52.BCM8849X=0
+# NIF50_6 PORT 5
+phy_tx_polarity_flip_phy53.BCM8849X=1
+# NIF50_6 PORT 6
+phy_tx_polarity_flip_phy54.BCM8849X=0
+# NIF50_6 PORT 7
+phy_tx_polarity_flip_phy55.BCM8849X=1
+
+# NIF100_8 PORT 52
+phy_tx_polarity_flip_phy64.BCM8849X=1
+phy_tx_polarity_flip_phy65.BCM8849X=0
+phy_tx_polarity_flip_phy66.BCM8849X=1
+phy_tx_polarity_flip_phy67.BCM8849X=0
+# NIF100_8 PORT 53
+phy_tx_polarity_flip_phy68.BCM8849X=1
+phy_tx_polarity_flip_phy69.BCM8849X=0
+phy_tx_polarity_flip_phy70.BCM8849X=1
+phy_tx_polarity_flip_phy71.BCM8849X=0
+
+
+#Lane Swap configuration required for Broadcom BCM8849X board
+#NIF Lane Swap
+# NIF50_0 PORT 49
+lane_to_serdes_map_nif_lane0.BCM8849X=rx0:tx6
+lane_to_serdes_map_nif_lane1.BCM8849X=rx1:tx1
+# NIF50_0 PORT 48
+lane_to_serdes_map_nif_lane2.BCM8849X=rx2:tx7
+lane_to_serdes_map_nif_lane3.BCM8849X=rx3:tx4
+# NIF50_0 PORT 51
+lane_to_serdes_map_nif_lane4.BCM8849X=rx4:tx5
+lane_to_serdes_map_nif_lane5.BCM8849X=rx5:tx3
+# NIF50_0 PORT 50
+lane_to_serdes_map_nif_lane6.BCM8849X=rx6:tx0
+lane_to_serdes_map_nif_lane7.BCM8849X=rx7:tx2
+
+# NIF50_1 PORT 40
+lane_to_serdes_map_nif_lane8.BCM8849X=rx8:tx9
+# NIF50_1 PORT 41
+lane_to_serdes_map_nif_lane9.BCM8849X=rx9:tx14
+# NIF50_1 PORT 42
+lane_to_serdes_map_nif_lane10.BCM8849X=rx10:tx12
+# NIF50_1 PORT 43
+lane_to_serdes_map_nif_lane11.BCM8849X=rx11:tx15
+# NIF50_1 PORT 44
+lane_to_serdes_map_nif_lane12.BCM8849X=rx13:tx13
+# NIF50_1 PORT 45
+lane_to_serdes_map_nif_lane13.BCM8849X=rx12:tx8
+# NIF50_1 PORT 46
+lane_to_serdes_map_nif_lane14.BCM8849X=rx14:tx11
+# NIF50_1 PORT 47
+lane_to_serdes_map_nif_lane15.BCM8849X=rx15:tx10
+
+# NIF50_2 PORT 32
+lane_to_serdes_map_nif_lane16.BCM8849X=rx16:tx17
+# NIF50_2 PORT 33
+lane_to_serdes_map_nif_lane17.BCM8849X=rx17:tx22
+# NIF50_2 PORT 34
+lane_to_serdes_map_nif_lane18.BCM8849X=rx18:tx20
+# NIF50_2 PORT 35
+lane_to_serdes_map_nif_lane19.BCM8849X=rx19:tx23
+# NIF50_2 PORT 36
+lane_to_serdes_map_nif_lane20.BCM8849X=rx21:tx21
+# NIF50_2 PORT 37
+lane_to_serdes_map_nif_lane21.BCM8849X=rx20:tx16
+# NIF50_2 PORT 38
+lane_to_serdes_map_nif_lane22.BCM8849X=rx22:tx19
+# NIF50_2 PORT 39
+lane_to_serdes_map_nif_lane23.BCM8849X=rx23:tx18
+
+# NIF50_3 PORT 24
+lane_to_serdes_map_nif_lane24.BCM8849X=rx24:tx25
+# NIF50_3 PORT 25
+lane_to_serdes_map_nif_lane25.BCM8849X=rx25:tx30
+# NIF50_3 PORT 26
+lane_to_serdes_map_nif_lane26.BCM8849X=rx26:tx28
+# NIF50_3 PORT 27
+lane_to_serdes_map_nif_lane27.BCM8849X=rx27:tx31
+# NIF50_3 PORT 28
+lane_to_serdes_map_nif_lane28.BCM8849X=rx29:tx29
+# NIF50_3 PORT 29
+lane_to_serdes_map_nif_lane29.BCM8849X=rx28:tx24
+# NIF50_3 PORT 30
+lane_to_serdes_map_nif_lane30.BCM8849X=rx30:tx27
+# NIF50_3 PORT 31
+lane_to_serdes_map_nif_lane31.BCM8849X=rx31:tx26
+
+# NIF50_4 PORT 16
+lane_to_serdes_map_nif_lane32.BCM8849X=rx32:tx33
+# NIF50_4 PORT 17
+lane_to_serdes_map_nif_lane33.BCM8849X=rx33:tx38
+# NIF50_4 PORT 18
+lane_to_serdes_map_nif_lane34.BCM8849X=rx34:tx36
+# NIF50_4 PORT 19
+lane_to_serdes_map_nif_lane35.BCM8849X=rx35:tx39
+# NIF50_4 PORT 20
+lane_to_serdes_map_nif_lane36.BCM8849X=rx37:tx37
+# NIF50_4 PORT 21
+lane_to_serdes_map_nif_lane37.BCM8849X=rx36:tx32
+# NIF50_4 PORT 22
+lane_to_serdes_map_nif_lane38.BCM8849X=rx38:tx35
+# NIF50_4 PORT 23
+lane_to_serdes_map_nif_lane39.BCM8849X=rx39:tx34
+
+# NIF50_5 PORT 8
+lane_to_serdes_map_nif_lane40.BCM8849X=rx40:tx41
+# NIF50_5 PORT 9
+lane_to_serdes_map_nif_lane41.BCM8849X=rx41:tx46
+# NIF50_5 PORT 10
+lane_to_serdes_map_nif_lane42.BCM8849X=rx42:tx44
+# NIF50_5 PORT 11
+lane_to_serdes_map_nif_lane43.BCM8849X=rx43:tx47
+# NIF50_5 PORT 12
+lane_to_serdes_map_nif_lane44.BCM8849X=rx45:tx45
+# NIF50_5 PORT 13
+lane_to_serdes_map_nif_lane45.BCM8849X=rx44:tx40
+# NIF50_5 PORT 14
+lane_to_serdes_map_nif_lane46.BCM8849X=rx46:tx43
+# NIF50_5 PORT 15
+lane_to_serdes_map_nif_lane47.BCM8849X=rx47:tx42
+
+# NIF50_6 PORT 0
+lane_to_serdes_map_nif_lane48.BCM8849X=rx48:tx49
+# NIF50_6 PORT 1
+lane_to_serdes_map_nif_lane49.BCM8849X=rx49:tx54
+# NIF50_6 PORT 2
+lane_to_serdes_map_nif_lane50.BCM8849X=rx50:tx52
+# NIF50_6 PORT 3
+lane_to_serdes_map_nif_lane51.BCM8849X=rx51:tx55
+# NIF50_6 PORT 4
+lane_to_serdes_map_nif_lane52.BCM8849X=rx53:tx53
+# NIF50_6 PORT 5
+lane_to_serdes_map_nif_lane53.BCM8849X=rx52:tx48
+# NIF50_6 PORT 6
+lane_to_serdes_map_nif_lane54.BCM8849X=rx54:tx51
+# NIF50_6 PORT 7
+lane_to_serdes_map_nif_lane55.BCM8849X=rx55:tx50
+
+# NIF100_8 PORT 52
+lane_to_serdes_map_nif_lane64.BCM8849X=rx64:tx64
+lane_to_serdes_map_nif_lane65.BCM8849X=rx65:tx65
+lane_to_serdes_map_nif_lane66.BCM8849X=rx66:tx66
+lane_to_serdes_map_nif_lane67.BCM8849X=rx67:tx67
+
+# NIF100_8 PORT 53
+lane_to_serdes_map_nif_lane68.BCM8849X=rx68:tx68
+lane_to_serdes_map_nif_lane69.BCM8849X=rx69:tx69
+lane_to_serdes_map_nif_lane70.BCM8849X=rx70:tx70
+lane_to_serdes_map_nif_lane71.BCM8849X=rx71:tx71
+
+
+# Import in SAI
+# For 100G port 48 - 51
+#import config-gear-81384-100g-beta.bcm
+
+# For 400G port 52 - 53
+#import config-gear-85361-400g-beta.bcm
